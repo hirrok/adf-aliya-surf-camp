@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aliya Surf Camp & Resort — Sabang Beach, Baler</title>
+<meta name="description" content="Beachfront surf resort at the quiet end of Sabang Beach, Baler. Rooms over the Pacific, an infinity pool, a surf school, a beach kitchen, and live music. Dawn patrol starts here." />
+
+<!-- ============================================================
+     AURORA DIGITAL FOUNDRY — PROTOTYPE (DEMO)
+     Client: Aliya Surf Camp & Resort
+     Status: Demo build. Mock/indicative data only.
+     DOCTRINE: No price is shown as official. All rates = "on inquiry".
+     TODO before conversion:
+       - Confirm + insert room rates, surf prices, menu prices
+       - Replace FORMSPREE_ID below
+       - Replace MAP_EMBED_URL below
+       - Confirm primary phone (two numbers in circulation)
+       - Replace scraped FB imagery with client-licensed assets
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:   '#0A2A33',  // deep Pacific predawn
+          sea:   '#0E7C8B',  // Sabang teal — primary brand
+          surf:  '#58C5C9',  // shallow-water foam highlight
+          sun:   '#FF7A45',  // sunrise coral — single bold accent
+          sand:  '#F3EAD9',  // warm sand
+          shell: '#FBF7EF',  // lightest paper
+        },
+        fontFamily: {
+          display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+          body:    ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
+          mono:    ['"Space Mono"', 'ui-monospace', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: '"Hanken Grotesk"', system-ui, sans-serif; }
+  ::selection { background: #FF7A45; color: #fff; }
+
+  /* signature: dawn surf-report instrument strip */
+  .report-label { font-family: '"Space Mono"', monospace; letter-spacing: .14em; text-transform: uppercase; font-size: .62rem; }
+  .eyebrow { font-family: '"Space Mono"', monospace; letter-spacing: .2em; text-transform: uppercase; font-size: .7rem; }
+
+  .hero-grad { background:
+      linear-gradient(180deg, rgba(10,42,51,.05) 0%, rgba(10,42,51,.0) 35%, rgba(10,42,51,.55) 100%); }
+  .frame-shadow { box-shadow: 0 30px 60px -30px rgba(10,42,51,.55); }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 3px solid #FF7A45; outline-offset: 2px; border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* wave divider */
+  .wave-top { display:block; width:100%; height:auto; }
+</style>
+</head>
+
+<body class="bg-shell text-ink font-body antialiased">
+
+<!-- ===================== NAV ===================== -->
+<header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-shell/80 border-b border-ink/10">
+  <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2.5 group" aria-label="Aliya Surf Camp home">
+      <!-- shaka / wave mark -->
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+        <circle cx="16" cy="16" r="15" fill="#0A2A33"/>
+        <path d="M6 20c2.5 0 3-2.5 5.5-2.5S14.5 20 17 20s3-2.5 5.5-2.5S25.5 20 28 20" stroke="#58C5C9" stroke-width="2" stroke-linecap="round"/>
+        <path d="M11 8.5c0 2 .6 3.4 2 4.2M21 8.5c0 2-.6 3.4-2 4.2" stroke="#FF7A45" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="16" cy="11" r="1.4" fill="#FF7A45"/>
+      </svg>
+      <span class="font-display font-extrabold tracking-tight text-[1.05rem] leading-none">ALIYA<span class="text-sea"> SURF</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-7 text-sm font-medium text-ink/75">
+      <a href="#stay" class="hover:text-sea transition-colors">Stay</a>
+      <a href="#surf" class="hover:text-sea transition-colors">Surf</a>
+      <a href="#eat" class="hover:text-sea transition-colors">Eat</a>
+      <a href="#events" class="hover:text-sea transition-colors">Events</a>
+      <a href="#visit" class="hover:text-sea transition-colors">Visit</a>
+    </div>
+    <a href="#inquire" class="bg-sun text-white text-sm font-semibold px-4 py-2 rounded-full hover:brightness-95 transition shadow-sm">
+      Check dates
+    </a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ===================== HERO ===================== -->
+<section class="relative pt-16 bg-ink text-shell overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 pt-12 pb-0 md:pt-20 grid md:grid-cols-2 gap-10 items-center">
+    <!-- copy -->
+    <div class="reveal">
+      <p class="eyebrow text-surf mb-5">Sabang Beach · Baler · Aurora</p>
+      <h1 class="font-display font-extrabold leading-[0.95] tracking-tight text-[3.1rem] sm:text-[4rem] lg:text-[4.6rem]">
+        Dawn patrol<br>starts at the<br><span class="text-sun">quiet end.</span>
+      </h1>
+      <p class="mt-6 text-shell/80 text-lg max-w-md leading-relaxed">
+        Beachfront rooms over the Pacific. An infinity pool that meets the horizon.
+        A surf school run by locals who learned on this break. Stay, surf, eat, and stick around for the music.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#inquire" class="bg-sun text-white font-semibold px-6 py-3 rounded-full hover:brightness-95 transition">Send an inquiry</a>
+        <a href="#surf" class="border border-shell/30 text-shell font-semibold px-6 py-3 rounded-full hover:bg-shell/10 transition">Book a surf lesson</a>
+      </div>
+    </div>
+    <!-- framed hero image -->
+    <div class="reveal">
+      <div class="relative rounded-2xl overflow-hidden frame-shadow border border-shell/10">
+        <img src="assets/hero-pool.jpg" alt="Aliya's infinity pool meeting the Pacific, with the Sabang headland behind it" class="w-full h-[360px] sm:h-[440px] object-cover" />
+        <div class="absolute inset-0 hero-grad"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNATURE: dawn surf-report strip -->
+  <div class="max-w-6xl mx-auto px-5 mt-12 reveal">
+    <div class="rounded-t-2xl bg-shell text-ink grid grid-cols-2 sm:grid-cols-4 divide-x divide-ink/10 border border-b-0 border-ink/10">
+      <div class="px-5 py-4">
+        <p class="report-label text-ink/50">Swell</p>
+        <p class="font-display font-bold text-2xl mt-1">2–4 <span class="text-base font-body font-medium text-ink/60">ft</span></p>
+      </div>
+      <div class="px-5 py-4">
+        <p class="report-label text-ink/50">Wind</p>
+        <p class="font-display font-bold text-2xl mt-1">Light <span class="text-base font-body font-medium text-ink/60">offshore</span></p>
+      </div>
+      <div class="px-5 py-4">
+        <p class="report-label text-ink/50">Sunrise</p>
+        <p class="font-display font-bold text-2xl mt-1">5:42 <span class="text-base font-body font-medium text-ink/60">am</span></p>
+      </div>
+      <div class="px-5 py-4">
+        <p class="report-label text-ink/50">Vibe</p>
+        <p class="font-display font-bold text-2xl mt-1 text-sea">Glassy</p>
+      </div>
+    </div>
+    <p class="report-label text-shell/40 text-right pr-1 pt-1.5 pb-3">Sabang break · indicative conditions · demo</p>
+  </div>
+</section>
+
+<!-- wave divider into light -->
+<div class="bg-ink leading-[0]">
+  <svg class="wave-top" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 C240,75 480,5 720,30 C960,55 1200,15 1440,38 L1440,70 L0,70 Z" fill="#FBF7EF"/>
+  </svg>
+</div>
+
+<!-- ===================== SIX SURFACES ===================== -->
+<section class="max-w-6xl mx-auto px-5 py-16 md:py-20">
+  <div class="reveal max-w-2xl">
+    <p class="eyebrow text-sea mb-3">One beachfront · six ways in</p>
+    <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight tracking-tight">
+      Aliya isn't just a place to sleep.
+    </h2>
+    <p class="mt-3 text-ink/70 text-lg">It's a whole day, sunrise to last song. Pick your line.</p>
+  </div>
+
+  <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <!-- card -->
+    <a href="#stay" class="reveal group rounded-2xl border border-ink/10 p-6 bg-white hover:border-sea hover:shadow-lg transition">
+      <p class="font-mono text-sun text-sm">01</p>
+      <h3 class="font-display font-bold text-xl mt-2">Stay</h3>
+      <p class="text-ink/65 mt-1.5 text-[0.95rem]">Beachfront rooms, AC, hot water, balconies that catch the sunrise.</p>
+      <span class="inline-block mt-4 text-sea font-semibold text-sm group-hover:translate-x-1 transition">See rooms →</span>
+    </a>
+    <a href="#surf" class="reveal group rounded-2xl border border-ink/10 p-6 bg-white hover:border-sea hover:shadow-lg transition">
+      <p class="font-mono text-sun text-sm">02</p>
+      <h3 class="font-display font-bold text-xl mt-2">Surf</h3>
+      <p class="text-ink/65 mt-1.5 text-[0.95rem]">Beginner-safe beach break out front. Local instructors, all levels.</p>
+      <span class="inline-block mt-4 text-sea font-semibold text-sm group-hover:translate-x-1 transition">Lessons →</span>
+    </a>
+    <a href="#eat" class="reveal group rounded-2xl border border-ink/10 p-6 bg-white hover:border-sea hover:shadow-lg transition">
+      <p class="font-mono text-sun text-sm">03</p>
+      <h3 class="font-display font-bold text-xl mt-2">Eat</h3>
+      <p class="text-ink/65 mt-1.5 text-[0.95rem]">Filipino comfort food and beachfront views. Big portions, fair prices.</p>
+      <span class="inline-block mt-4 text-sea font-semibold text-sm group-hover:translate-x-1 transition">The kitchen →</span>
+    </a>
+    <a href="#events" class="reveal group rounded-2xl border border-ink/10 p-6 bg-white hover:border-sea hover:shadow-lg transition">
+      <p class="font-mono text-sun text-sm">04</p>
+      <h3 class="font-display font-bold text-xl mt-2">Events</h3>
+      <p class="text-ink/65 mt-1.5 text-[0.95rem]">Home of Aurora Vibes. Live bands, surf contests, festival nights.</p>
+      <span class="inline-block mt-4 text-sea font-semibold text-sm group-hover:translate-x-1 transition">What's on →</span>
+    </a>
+    <a href="#visit" class="reveal group rounded-2xl border border-ink/10 p-6 bg-white hover:border-sea hover:shadow-lg transition">
+      <p class="font-mono text-sun text-sm">05</p>
+      <h3 class="font-display font-bold text-xl mt-2">Pool & day</h3>
+      <p class="text-ink/65 mt-1.5 text-[0.95rem]">Infinity pool, loungers, courtyard. Soak up Sabang for the afternoon.</p>
+      <span class="inline-block mt-4 text-sea font-semibold text-sm group-hover:translate-x-1 transition">Day passes →</span>
+    </a>
+    <a href="#inquire" class="reveal group rounded-2xl border border-sea/30 p-6 bg-sea text-white hover:shadow-lg transition">
+      <p class="font-mono text-sand text-sm">06</p>
+      <h3 class="font-display font-bold text-xl mt-2">Book direct</h3>
+      <p class="text-white/85 mt-1.5 text-[0.95rem]">Skip the middleman. Message us and we'll sort your dates, fast.</p>
+      <span class="inline-block mt-4 text-sand font-semibold text-sm group-hover:translate-x-1 transition">Inquire →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ===================== STAY ===================== -->
+<section id="stay" class="bg-sand">
+  <div class="max-w-6xl mx-auto px-5 py-16 md:py-20">
+    <div class="reveal max-w-2xl">
+      <p class="eyebrow text-sea mb-3">Stay</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight tracking-tight">Sleep where the waves wake you.</h2>
+      <p class="mt-3 text-ink/70 text-lg">
+        Clean, comfortable rooms across three floors, steps from the sand. Not a five-star hotel —
+        and proud of it. Just the beach, the pool, and an easy night's sleep.
+      </p>
+    </div>
+
+    <div class="mt-10 grid md:grid-cols-3 gap-4">
+      <!-- room types: structure live, rates held on inquiry per doctrine -->
+      <div class="reveal rounded-2xl bg-white border border-ink/10 overflow-hidden">
+        <div class="p-6">
+          <h3 class="font-display font-bold text-xl">Standard Double</h3>
+          <p class="text-ink/60 mt-1 text-sm">Good for 2 · AC · hot shower · balcony</p>
+          <p class="font-mono text-sea text-sm mt-4">RATES ON INQUIRY</p>
+          <!-- TODO: confirmed rate -->
+        </div>
+      </div>
+      <div class="reveal rounded-2xl bg-white border border-ink/10 overflow-hidden">
+        <div class="p-6">
+          <h3 class="font-display font-bold text-xl">Family Room</h3>
+          <p class="text-ink/60 mt-1 text-sm">Good for 4–6 · double decks · AC · hot shower</p>
+          <p class="font-mono text-sea text-sm mt-4">RATES ON INQUIRY</p>
+          <!-- TODO: confirmed rate -->
+        </div>
+      </div>
+      <div class="reveal rounded-2xl bg-white border border-ink/10 overflow-hidden">
+        <div class="p-6">
+          <h3 class="font-display font-bold text-xl">Sea-View</h3>
+          <p class="text-ink/60 mt-1 text-sm">Best sunrise · veranda · AC · hot shower</p>
+          <p class="font-mono text-sea text-sm mt-4">RATES ON INQUIRY</p>
+          <!-- TODO: confirmed rate -->
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/70">
+      <span>✓ Infinity pool</span><span>✓ Free Wi-Fi</span><span>✓ Hot & cold shower</span>
+      <span>✓ Breakfast included</span><span>✓ Beachfront restaurant & bar</span><span>✓ Hands-on owners</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SURF ===================== -->
+<section id="surf" class="bg-ink text-shell">
+  <div class="max-w-6xl mx-auto px-5 py-16 md:py-20">
+    <div class="reveal max-w-2xl">
+      <p class="eyebrow text-surf mb-3">Surf school</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight tracking-tight">Stand up on your first session.</h2>
+      <p class="mt-3 text-shell/75 text-lg">
+        The beach break out front is one of the friendliest waves in the country to learn on —
+        forgiving, sandy-bottomed, and right in front of your room. When you're ready for more,
+        Cobra Reef is a short paddle up the coast.
+      </p>
+    </div>
+
+    <div class="mt-10 grid md:grid-cols-3 gap-4">
+      <div class="reveal rounded-2xl border border-shell/15 p-6 bg-white/[0.03]">
+        <h3 class="font-display font-bold text-xl">First-timer</h3>
+        <p class="text-shell/65 mt-1.5 text-sm">1 hour · board, leash & instructor included. Stand up by the end or go again.</p>
+        <p class="font-mono text-surf text-sm mt-4">PRICE ON INQUIRY</p>
+        <!-- TODO: confirmed lesson price -->
+      </div>
+      <div class="reveal rounded-2xl border border-shell/15 p-6 bg-white/[0.03]">
+        <h3 class="font-display font-bold text-xl">Board rental</h3>
+        <p class="text-shell/65 mt-1.5 text-sm">By the hour. Longboards & funboards for every level and tide.</p>
+        <p class="font-mono text-surf text-sm mt-4">PRICE ON INQUIRY</p>
+        <!-- TODO: confirmed rental price -->
+      </div>
+      <div class="reveal rounded-2xl border border-shell/15 p-6 bg-white/[0.03]">
+        <h3 class="font-display font-bold text-xl">Multi-day camp</h3>
+        <p class="text-shell/65 mt-1.5 text-sm">Stay + daily sessions. Progress from white water to green waves.</p>
+        <p class="font-mono text-surf text-sm mt-4">PACKAGE ON INQUIRY</p>
+        <!-- TODO: confirmed camp package -->
+      </div>
+    </div>
+
+    <!-- beach safety: duty of care + trust signal -->
+    <div class="reveal mt-8 rounded-2xl border border-sun/40 bg-sun/10 p-5 flex gap-4 items-start">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" class="shrink-0 mt-0.5"><path d="M12 3l9 16H3L12 3z" stroke="#FF7A45" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 16.5v.5" stroke="#FF7A45" stroke-width="2" stroke-linecap="round"/></svg>
+      <p class="text-shell/85 text-sm leading-relaxed">
+        <span class="font-semibold text-shell">Swim with care.</span>
+        Sabang can throw rip currents on bigger days. Our instructors read the water before every
+        session, and we'll always tell you when it's a pool day instead. Your safety comes first.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EAT ===================== -->
+<section id="eat" class="bg-shell">
+  <div class="max-w-6xl mx-auto px-5 py-16 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+    <div class="reveal order-2 md:order-1">
+      <p class="eyebrow text-sea mb-3">The beach kitchen</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight tracking-tight">Crispy, generous, and right on the sand.</h2>
+      <p class="mt-3 text-ink/70 text-lg">
+        Filipino comfort food cooked the way it should be — big plates, fair prices, eaten with
+        the sound of the surf. The crispy pata is the table-stopper. The bulalo keeps people coming back.
+      </p>
+      <div class="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 text-ink/80">
+        <div><p class="font-semibold">Crispy Pata</p><p class="font-mono text-sea text-xs mt-0.5">ON MENU</p></div>
+        <div><p class="font-semibold">Bulalo</p><p class="font-mono text-sea text-xs mt-0.5">ON MENU</p></div>
+        <div><p class="font-semibold">Pako (Fern) Salad</p><p class="font-mono text-sea text-xs mt-0.5">ON MENU</p></div>
+        <div><p class="font-semibold">Pizza & Appetizers</p><p class="font-mono text-sea text-xs mt-0.5">ON MENU</p></div>
+      </div>
+      <!-- TODO: confirmed menu prices -->
+      <p class="mt-6 text-sm text-ink/55">Full menu and prices confirmed on arrival. Breakfast included with every stay.</p>
+    </div>
+    <div class="reveal order-1 md:order-2">
+      <img src="assets/dining-crispy-pata.jpg" alt="Aliya's signature crispy pata, plated with dipping sauces and greens" class="w-full h-[340px] sm:h-[420px] object-cover rounded-2xl frame-shadow" />
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EVENTS ===================== -->
+<section id="events" class="relative bg-ink text-shell overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 py-16 md:py-20">
+    <div class="reveal max-w-2xl">
+      <p class="eyebrow text-surf mb-3">Live at Aliya</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight tracking-tight">
+        The stage that built Baler's music nights.
+      </h2>
+      <p class="mt-3 text-shell/75 text-lg">
+        Aliya Surf Concert Grounds has hosted some of the biggest crowds on the coast.
+        Good music, good vibes, good people — and the sea right behind the stage.
+      </p>
+    </div>
+
+    <div class="mt-10 grid md:grid-cols-3 gap-4 items-stretch">
+      <!-- headliner event -->
+      <article class="reveal rounded-2xl overflow-hidden bg-white/[0.04] border border-shell/15 flex flex-col">
+        <img src="assets/events-aurora-vibes.jpg" alt="Aurora Vibes 4.0 festival poster" class="w-full h-56 object-cover" />
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="report-label text-sun">May 23–24, 2026</p>
+          <h3 class="font-display font-bold text-xl mt-1">Aurora Vibes 4.0</h3>
+          <p class="text-shell/65 text-sm mt-1.5 flex-1">Two days of reggae and roots on the concert grounds. 16 acts. Good music, good vibes, good people.</p>
+          <a href="#inquire" class="mt-4 text-sun font-semibold text-sm">Reserve a spot →</a>
+        </div>
+      </article>
+      <article class="reveal rounded-2xl overflow-hidden bg-white/[0.04] border border-shell/15 flex flex-col">
+        <img src="assets/events-cobra-surf.jpg" alt="Cobra Surf Masters competition poster" class="w-full h-56 object-cover" />
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="report-label text-sun">Surf season</p>
+          <h3 class="font-display font-bold text-xl mt-1">Cobra Surf Masters</h3>
+          <p class="text-shell/65 text-sm mt-1.5 flex-1">Baler's own contest at the reef that strikes like a cobra. Watch the locals charge.</p>
+          <a href="#inquire" class="mt-4 text-sun font-semibold text-sm">Event dates →</a>
+        </div>
+      </article>
+      <article class="reveal rounded-2xl overflow-hidden bg-white/[0.04] border border-shell/15 flex flex-col">
+        <img src="assets/events-live-band.jpg" alt="A live band performing at Aliya Surf Camp" class="w-full h-56 object-cover" />
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="report-label text-sun">Most weekends</p>
+          <h3 class="font-display font-bold text-xl mt-1">Live music nights</h3>
+          <p class="text-shell/65 text-sm mt-1.5 flex-1">Bands on the courtyard stage, barbeque on the lawn, the bay glowing behind it all.</p>
+          <a href="#inquire" class="mt-4 text-sun font-semibold text-sm">What's on →</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="reveal mt-6">
+      <a href="#inquire" class="inline-flex items-center gap-2 bg-sun text-white font-semibold px-6 py-3 rounded-full hover:brightness-95 transition">
+        Get the events calendar
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY / TRUST ===================== -->
+<section id="visit" class="bg-sand">
+  <div class="max-w-6xl mx-auto px-5 py-16 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+    <div class="reveal">
+      <img src="assets/courtyard-dusk.jpg" alt="Aliya's lantern-lit courtyard set up for an evening on the lawn" class="w-full h-[340px] sm:h-[420px] object-cover rounded-2xl frame-shadow" />
+    </div>
+    <div class="reveal">
+      <p class="eyebrow text-sea mb-3">Why people come back</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight tracking-tight">A safe, easy place to just be.</h2>
+      <div class="mt-6 space-y-5">
+        <blockquote class="border-l-2 border-sun pl-4">
+          <p class="text-ink/80 italic">"An oasis of kindness, good food, and amazing staff. Right on the beach with an infinity pool, restaurant, and bar."</p>
+          <cite class="text-ink/50 text-sm not-italic">— Guest review, Tripadvisor</cite>
+        </blockquote>
+        <blockquote class="border-l-2 border-sea pl-4">
+          <p class="text-ink/80 italic">"I booked elsewhere but tried Aliya on a whim — I stayed eight nights and already booked my next trip. A very safe place, owners very hands-on."</p>
+          <cite class="text-ink/50 text-sm not-italic">— Guest review, Tripadvisor</cite>
+        </blockquote>
+      </div>
+      <a href="#inquire" class="inline-block mt-7 text-sea font-semibold">Plan your stay →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INQUIRE (conversion) ===================== -->
+<section id="inquire" class="bg-shell">
+  <div class="max-w-6xl mx-auto px-5 py-16 md:py-20 grid md:grid-cols-2 gap-12">
+    <!-- contact rail -->
+    <div class="reveal">
+      <p class="eyebrow text-sea mb-3">Book direct</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight tracking-tight">Tell us your dates.</h2>
+      <p class="mt-3 text-ink/70 text-lg max-w-md">
+        Message us straight away and we'll check availability and rates for you — no aggregator,
+        no commission, just us. We usually reply fast.
+      </p>
+
+      <div class="mt-8 space-y-4 text-ink/85">
+        <a href="tel:+639171409073" class="flex items-center gap-3 hover:text-sea transition">
+          <span class="w-9 h-9 rounded-full bg-sea/10 grid place-items-center text-sea">☎</span>
+          <span class="font-medium">+63 917 140 9073</span>
+        </a>
+        <a href="mailto:aliyasurfcamp@yahoo.com" class="flex items-center gap-3 hover:text-sea transition">
+          <span class="w-9 h-9 rounded-full bg-sea/10 grid place-items-center text-sea">✉</span>
+          <span class="font-medium">aliyasurfcamp@yahoo.com</span>
+        </a>
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-sea/10 grid place-items-center text-sea">📍</span>
+          <span class="font-medium">Buton St., Brgy. Sabang, Baler, Aurora</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-sea/10 grid place-items-center text-sea">🕖</span>
+          <span class="font-medium">Open daily · Front desk 7AM–10PM</span>
+        </div>
+      </div>
+
+      <!-- map: TODO real embed -->
+      <div class="mt-8 rounded-2xl overflow-hidden border border-ink/10 bg-ink/5 h-44 grid place-items-center text-ink/40 text-sm font-mono">
+        MAP EMBED — TODO
+        <!-- TODO: replace with Google Maps iframe embed for Aliya Surf Camp, Sabang Baler -->
+      </div>
+    </div>
+
+    <!-- inquiry form -->
+    <div class="reveal">
+      <!-- NOTE: plain HTML form → Formspree. Replace FORMSPREE_ID before launch. -->
+      <form action="https://formspree.io/f/FORMSPREE_ID" method="POST"
+            class="rounded-2xl border border-ink/10 bg-white p-6 sm:p-8 shadow-sm space-y-4">
+        <div>
+          <label for="name" class="block text-sm font-medium mb-1.5">Your name</label>
+          <input id="name" name="name" type="text" required
+                 class="w-full rounded-lg border border-ink/15 px-3.5 py-2.5 focus:border-sea bg-shell/40" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="email" class="block text-sm font-medium mb-1.5">Email</label>
+            <input id="email" name="email" type="email" required
+                   class="w-full rounded-lg border border-ink/15 px-3.5 py-2.5 focus:border-sea bg-shell/40" />
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium mb-1.5">Phone / Messenger</label>
+            <input id="phone" name="phone" type="text"
+                   class="w-full rounded-lg border border-ink/15 px-3.5 py-2.5 focus:border-sea bg-shell/40" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="dates" class="block text-sm font-medium mb-1.5">Dates</label>
+            <input id="dates" name="dates" type="text" placeholder="e.g. Jun 28–30"
+                   class="w-full rounded-lg border border-ink/15 px-3.5 py-2.5 focus:border-sea bg-shell/40" />
+          </div>
+          <div>
+            <label for="interest" class="block text-sm font-medium mb-1.5">I'm interested in</label>
+            <select id="interest" name="interest"
+                    class="w-full rounded-lg border border-ink/15 px-3.5 py-2.5 focus:border-sea bg-shell/40">
+              <option>A room / stay</option>
+              <option>A surf lesson</option>
+              <option>Stay + surf camp</option>
+              <option>An event / festival</option>
+              <option>Day use / pool</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="message" class="block text-sm font-medium mb-1.5">Anything else?</label>
+          <textarea id="message" name="message" rows="3"
+                    class="w-full rounded-lg border border-ink/15 px-3.5 py-2.5 focus:border-sea bg-shell/40"></textarea>
+        </div>
+        <button type="submit"
+                class="w-full bg-sun text-white font-semibold py-3 rounded-full hover:brightness-95 transition">
+          Send inquiry
+        </button>
+        <p class="text-xs text-ink/45 text-center">We'll get back to you with availability and rates. No spam, ever.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-ink text-shell/70">
+  <div class="max-w-6xl mx-auto px-5 py-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" fill="#FBF7EF"/>
+            <path d="M6 20c2.5 0 3-2.5 5.5-2.5S14.5 20 17 20s3-2.5 5.5-2.5S25.5 20 28 20" stroke="#0E7C8B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M11 8.5c0 2 .6 3.4 2 4.2M21 8.5c0 2-.6 3.4-2 4.2" stroke="#FF7A45" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="16" cy="11" r="1.4" fill="#FF7A45"/>
+          </svg>
+          <span class="font-display font-extrabold text-shell text-lg tracking-tight">ALIYA SURF</span>
+        </div>
+        <p class="mt-3 max-w-xs text-sm">Beachfront surf resort at the quiet end of Sabang Beach. Just surf, n chilax, n the beach.</p>
+      </div>
+      <div class="text-sm space-y-1">
+        <p>Buton St., Brgy. Sabang, Baler, Aurora</p>
+        <p>+63 917 140 9073 · aliyasurfcamp@yahoo.com</p>
+        <p>Open daily · Front desk 7AM–10PM</p>
+      </div>
+    </div>
+    <div class="mt-10 pt-6 border-t border-shell/15 flex flex-col sm:flex-row justify-between gap-3 text-xs text-shell/45">
+      <p>© 2026 Aliya Surf Camp & Resort. All rights reserved.</p>
+      <p class="font-mono">Prototype · infrastructure by Aurora Digital Foundry</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal — respects reduced motion via CSS
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('in');}); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+
+</body>
+</html>
